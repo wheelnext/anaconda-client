@@ -125,6 +125,9 @@ def is_pypi(filename: str) -> typing.Optional[str]:
     """
     package_type_label: str = PackageType.STANDARD_PYTHON.label
     logger.debug('Testing if %s is a %s package ..', filename, package_type_label)
+    if filename.endswith('-variants.json'):
+        logger.debug('This is a %s variants.json file', package_type_label)
+        return '-variants.json'
     if filename.endswith('.whl'):
         logger.debug('This is a %s wheel package', package_type_label)
         return '.whl'

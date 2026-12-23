@@ -660,6 +660,21 @@ def inspect_pypi_package_rpm(filename):
     return package_data, release_data, file_data
 
 
+def inspect_pypi_package_json(filename):
+    # ipython-0.12.1-variants.json
+    name, version = filename[:-14].split('-', 1)
+
+    package_data = {'name': name}
+    release_data = {'version': version}
+
+    file_data = {
+        'attrs': {'packagetype': 'variants_json', 'python_version': 'source'},
+        'basename': path.basename(filename),
+    }
+
+    return package_data, release_data, file_data
+
+
 def inspect_pypi_package(filename, fileobj, *args, **kwargs):
     if filename.endswith('.tar.gz') or filename.endswith('.tar.bz2'):
         return inspect_pypi_package_sdist(filename, fileobj)
@@ -673,6 +688,8 @@ def inspect_pypi_package(filename, fileobj, *args, **kwargs):
         return inspect_pypi_package_exe(filename)
     if filename.endswith('.rpm'):
         return inspect_pypi_package_rpm(filename)
+    if filename.endswith('-variants.json'):
+        return inspect_pypi_package_json(filename)
 
     _, etx = path.splitext(filename)
     raise errors.NoMetadataError(
